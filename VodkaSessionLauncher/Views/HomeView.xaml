@@ -1,0 +1,192 @@
+<UserControl
+    x:Class="VodkaSessionLauncher.Views.HomeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="UserControl_Loaded">
+    <ScrollViewer
+        VerticalScrollBarVisibility="Auto"
+        HorizontalScrollBarVisibility="Disabled">
+        <Grid Background="{StaticResource AppBackgroundBrush}">
+            <StackPanel
+                MaxWidth="900"
+                Margin="38,34,38,52"
+                HorizontalAlignment="Center">
+                <TextBlock
+                    FontSize="28"
+                    FontWeight="SemiBold"
+                    Text="Prêt à jouer" />
+                <TextBlock
+                    Margin="0,6,0,26"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    FontSize="13"
+                    Text="Configurez Vodka, le jeu et le réseau virtuel." />
+
+                <Border
+                    Margin="0,0,0,22"
+                    Padding="20"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,16">
+                            <TextBlock
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Text="Configuration rapide" />
+                            <Button
+                                HorizontalAlignment="Right"
+                                Padding="0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="{StaticResource AccentBrush}"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Content="Tous les paramètres"
+                                Click="SettingsButton_Click" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,11">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="Réseau virtuel" />
+                                <TextBlock
+                                    Margin="0,2,0,0"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    FontSize="12"
+                                    Text="OpenVPN TAP" />
+                            </StackPanel>
+                            <TextBlock
+                                x:Name="NetworkStatusText"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Foreground="#FF8A3D"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Text="À configurer" />
+                        </Grid>
+
+                        <Rectangle Height="1" Fill="#26303B" />
+
+                        <Grid Margin="0,11">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="Vodka" />
+                                <TextBlock
+                                    Margin="0,2,0,0"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    FontSize="12"
+                                    Text="Vodka.exe" />
+                            </StackPanel>
+                            <TextBlock
+                                x:Name="VodkaStatusText"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Foreground="#FF8A3D"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Text="À configurer" />
+                        </Grid>
+
+                        <Rectangle Height="1" Fill="#26303B" />
+
+                        <Grid Margin="0,11,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="Jeu" />
+                                <TextBlock
+                                    Margin="0,2,0,0"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    FontSize="12"
+                                    Text="Dossier du jeu" />
+                            </StackPanel>
+                            <TextBlock
+                                x:Name="GameStatusText"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Foreground="#FF8A3D"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Text="À configurer" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Padding="20"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Text="Session" />
+
+                        <Grid Margin="0,16,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{StaticResource TextSecondaryBrush}"
+                                FontSize="13"
+                                Text="Créer une session et recevoir un code." />
+                            <Button
+                                Grid.Column="1"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Content="Créer une session"
+                                Click="CreateSessionButton_Click" />
+                        </Grid>
+
+                        <Rectangle
+                            Height="1"
+                            Fill="#26303B" />
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{StaticResource TextSecondaryBrush}"
+                                FontSize="13"
+                                Text="Rejoindre avec un code." />
+                            <TextBox
+                                x:Name="JoinCodeTextBox"
+                                Grid.Column="1"
+                                Margin="16,0"
+                                Style="{StaticResource FieldTextBoxStyle}"
+                                MaxLength="8"
+                                CharacterCasing="Upper"
+                                Text="GTA-" />
+                            <Button
+                                Grid.Column="2"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Content="Rejoindre"
+                                Click="JoinSessionButton_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock
+                    Margin="0,18,0,0"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    FontSize="12"
+                    TextWrapping="Wrap"
+                    Text="Le fonctionnement dépend de Vodka, de la version du jeu et des mods installés." />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
